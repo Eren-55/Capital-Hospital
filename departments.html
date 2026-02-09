@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مستشفى كابيتل - الأقسام</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="hospital-page">
+  <nav class="hospital-nav">
+    <a href="index.html" class="nav-brand">
+  <img src="img/capital.png" alt="Capital Hospital Logo" class="hospital-logo">
+  <h1>مستشفى كابيتل</h1>
+</a>
+<button class="hamburger">
+  <span class="bar"></span>
+  <span class="bar"></span>
+  <span class="bar"></span>
+</button>
+<ul class="nav-links">
+  <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+  <li><a href="departments.html"><i class="fas fa-building"></i> الأقسام</a></li>
+  <li><a href="doctors.html"><i class="fas fa-user-md"></i> الأطباء</a></li>
+  <li><a href="services.html"><i class="fas fa-hand-holding-medical"></i> الخدمات</a></li>
+  <li><a href="about.html"><i class="fas fa-info-circle"></i> عن المستشفى</a></li>
+  <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+  <!-- رابط تسجيل الدخول - يظهر فقط للمستخدمين غير المسجلين -->
+  <li><a href="login.html" class="login-icon"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a></li>
+  <!-- زر تسجيل الخروج - يظهر فقط للمستخدمين المسجلين -->
+  <li id="logout-li" style="display:none;"><button id="logoutBtn" class="nav-button"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button></li>
+</ul>
+  </nav>
+
+  <main class="hospital-main">
+    <h1 class="page-title">أقسامنا الطبية المتخصصة</h1>
+
+    <section id="cardiology" class="department-full-section">
+      <div class="department-header">
+        <i class="fas fa-heartbeat department-icon"></i>
+        <h2>قسم القلب</h2>
+      </div>
+      <p>يقدم قسم القلب تشخيصًا وعلاجًا شاملاً لأمراض القلب والأوعية الدموية باستخدام أحدث التقنيات.</p>
+      <h3>الخدمات المقدمة:</h3>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> قسطرة القلب التشخيصية والعلاجية</li>
+        <li><i class="fas fa-check-circle"></i> جراحة الشرايين التاجية والصمامات</li>
+        <li><i class="fas fa-check-circle"></i> علاج اضطرابات ضربات القلب</li>
+      </ul>
+    </section>
+
+    <section id="orthopedic" class="department-full-section">
+      <div class="department-header">
+        <i class="fas fa-bone department-icon"></i>
+        <h2>قسم العظام</h2>
+      </div>
+      <p>يضم هذا القسم نخبة من جراحي العظام المتخصصين في علاج جميع إصابات العظام والمفاصل.</p>
+      <h3>الخدمات المقدمة:</h3>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> جراحة استبدال المفاصل (الركبة والورك)</li>
+        <li><i class="fas fa-check-circle"></i> علاج الكسور والإصابات الرياضية</li>
+        <li><i class="fas fa-check-circle"></i> جراحة العمود الفقري</li>
+      </ul>
+    </section>
+    
+    <section id="pediatrics" class="department-full-section">
+      <div class="department-header">
+        <i class="fas fa-child department-icon"></i>
+        <h2>قسم الأطفال</h2>
+      </div>
+      <p>نهتم بصحة الأطفال منذ الولادة حتى سن البلوغ، مع عيادات تخصصية لجميع الحالات.</p>
+      <h3>الخدمات المقدمة:</h3>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> متابعة نمو وتطور الأطفال</li>
+        <li><i class="fas fa-check-circle"></i> برامج التطعيمات</li>
+        <li><i class="fas fa-check-circle"></i> علاج أمراض الجهاز التنفسي والهضمي</li>
+      </ul>
+    </section>
+
+    <!-- الأقسام الجديدة المضافة -->
+    <section id="neurology" class="department-full-section">
+      <div class="department-header">
+        <i class="fas fa-brain department-icon"></i>
+        <h2>قسم الأعصاب</h2>
+      </div>
+      <p>نقدم رعاية متكاملة لأمراض الجهاز العصبي باستخدام أحدث التقنيات التشخيصية والعلاجية.</p>
+      <h3>الخدمات المقدمة:</h3>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> تشخيص وعلاج الصرع والاضطرابات العصبية</li>
+        <li><i class="fas fa-check-circle"></i> علاج السكتات الدماغية والجلطات</li>
+        <li><i class="fas fa-check-circle"></i> متابعة أمراض الشيخوخة العصبية</li>
+      </ul>
+    </section>
+
+    <section id="oncology" class="department-full-section">
+      <div class="department-header">
+        <i class="fas fa-microscope department-icon"></i>
+        <h2>قسم الأورام</h2>
+      </div>
+      <p>نقدم برامج متكاملة لتشخيص وعلاج الأورام باستخدام أحدث البروتوكولات العالمية.</p>
+      <h3>الخدمات المقدمة:</h3>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> العلاج الكيميائي والمناعي</li>
+        <li><i class="fas fa-check-circle"></i> العلاج الإشعاعي المتقدم</li>
+        <li><i class="fas fa-check-circle"></i> جراحات الأورام الدقيقة</li>
+      </ul>
+    </section>
+
+    <section id="ophthalmology" class="department-full-section">
+      <div class="department-header">
+        <i class="fas fa-eye department-icon"></i>
+        <h2>قسم العيون</h2>
+      </div>
+      <p>نقدم رعاية شاملة لصحة العيون باستخدام أحدث التقنيات في التشخيص والعلاج.</p>
+      <h3>الخدمات المقدمة:</h3>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> جراحات تصحيح الإبصار</li>
+        <li><i class="fas fa-check-circle"></i> علاج أمراض الشبكية والجسم الزجاجي</li>
+        <li><i class="fas fa-check-circle"></i> جراحات الساد (المياه البيضاء)</li>
+      </ul>
+    </section>
+
+    <section id="dermatology" class="department-full-section">
+      <div class="department-header">
+        <i class="fas fa-allergies department-icon"></i>
+        <h2>قسم الجلدية</h2>
+      </div>
+      <p>نقدم تشخيصاً وعلاجاً شاملاً لأمراض الجلد والشعر والأظافر بمستوى عالمي.</p>
+      <h3>الخدمات المقدمة:</h3>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> علاج الأمراض الجلدية المزمنة</li>
+        <li><i class="fas fa-check-circle"></i> جراحات الجلد التجميلية</li>
+        <li><i class="fas fa-check-circle"></i> علاج تساقط الشعر والأمراض الجلدية</li>
+      </ul>
+    </section>
+
+    <section id="surgery" class="department-full-section">
+      <div class="department-header">
+        <i class="fas fa-syringe department-icon"></i>
+        <h2>قسم الجراحة العامة</h2>
+      </div>
+      <p>نقدم مجموعة متكاملة من العمليات الجراحية باستخدام أحدث التقنيات الجراحية.</p>
+      <h3>الخدمات المقدمة:</h3>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> جراحات المناظير المتقدمة</li>
+        <li><i class="fas fa-check-circle"></i> جراحات الجهاز الهضمي</li>
+        <li><i class="fas fa-check-circle"></i> جراحات الغدد الصماء</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="hospital-footer">
+    <div class="footer-content">
+      <div class="footer-section about-us">
+        <h3>مستشفى كابيتل</h3>
+        <p>ملتزمون بتقديم أفضل رعاية صحية.</p>
+      </div>
+      <div class="footer-section quick-links">
+        <h3>روابط سريعة</h3>
+        <ul>
+          <li><a href="departments.html">الأقسام</a></li>
+          <li><a href="doctors.html">الأطباء</a></li>
+          <li><a href="services.html">الخدمات</a></li>
+        </ul>
+      </div>
+      <div class="footer-section contact-info">
+        <h3>اتصل بنا</h3>
+        <p><i class="fas fa-map-marker-alt"></i> شارع السلام، الإسكندرية</p>
+        <p><i class="fas fa-phone"></i> 01069141251</p>
+        <p><i class="fas fa-envelope"></i> ahmed.samir.meeg@gmail.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>تم التصميم بواسطة أحمد سمير</p>
+    </div>
+  </footer>
+<script src="script.js"></script>
+
+</body>
+</html>

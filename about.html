@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مستشفى كابيتل - عن المستشفى</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="hospital-page">
+  <nav class="hospital-nav">
+    <a href="index.html" class="nav-brand">
+  <img src="img/capital.png" alt="Capital Hospital Logo" class="hospital-logo">
+  <h1>مستشفى كابيتل</h1>
+</a>
+<button class="hamburger">
+  <span class="bar"></span>
+  <span class="bar"></span>
+  <span class="bar"></span>
+</button>
+<ul class="nav-links">
+  <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+  <li><a href="departments.html"><i class="fas fa-building"></i> الأقسام</a></li>
+  <li><a href="doctors.html"><i class="fas fa-user-md"></i> الأطباء</a></li>
+  <li><a href="services.html"><i class="fas fa-hand-holding-medical"></i> الخدمات</a></li>
+  <li><a href="about.html"><i class="fas fa-info-circle"></i> عن المستشفى</a></li>
+  <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+  <!-- رابط تسجيل الدخول - يظهر فقط للمستخدمين غير المسجلين -->
+ <li><a href="login.html" class="login-icon"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a></li>
+  <!-- زر تسجيل الخروج - يظهر فقط للمستخدمين المسجلين -->
+  <li id="logout-li" style="display:none;"><button id="logoutBtn" class="nav-button"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button></li>
+</ul>
+  </nav>
+
+  <main class="hospital-main">
+    <h1 class="page-title">عن مستشفى كابيتل</h1>
+
+    <section class="about-content">
+      <div class="about-text">
+        <h2>تاريخنا ورؤيتنا</h2>
+        <p>تأسس مستشفى كابيتل في عام 2000 بهدف تقديم رعاية صحية متميزة ومبتكرة للمجتمع. منذ ذلك الحين، تطورنا لنصبح أحد المستشفيات الرائدة في المنطقة، ملتزمين بأعلى معايير الجودة والسلامة.</p>
+        <p><strong>رؤيتنا:</strong> أن نكون الخيار الأول للرعاية الصحية المتكاملة، من خلال تقديم خدمات طبية عالمية المستوى تركز على المريض.</p>
+        <p><strong>رسالتنا:</strong> توفير رعاية صحية رحيمة ومبتكرة، مدعومة بأحدث التقنيات وفريق طبي مؤهل، لتعزيز صحة ورفاهية مجتمعنا.</p>
+      </div>
+    </section>
+
+    <section class="mission-vision-values">
+        <h2 class="section-title">قيمنا الأساسية</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <i class="fas fa-hand-holding-heart value-icon"></i>
+                <h3>الرحمة</h3>
+                <p>نقدم الرعاية بتعاطف واحترام لجميع مرضانا.</p>
+            </div>
+            <div class="value-card">
+                <i class="fas fa-lightbulb value-icon"></i>
+                <h3>الابتكار</h3>
+                <p>نتبنى أحدث التقنيات والممارسات الطبية لتحسين النتائج.</p>
+            </div>
+            <div class="value-card">
+                <i class="fas fa-award value-icon"></i>
+                <h3>الجودة</h3>
+                <p>نلتزم بأعلى معايير الجودة في جميع خدماتنا.</p>
+            </div>
+            <div class="value-card">
+                <i class="fas fa-users value-icon"></i>
+                <h3>العمل الجماعي</h3>
+                <p>نعمل كفريق واحد لتقديم رعاية متكاملة ومتميزة.</p>
+            </div>
+        </div>
+    </section>
+  </main>
+
+  <footer class="hospital-footer">
+    <div class="footer-content">
+      <div class="footer-section about-us">
+        <h3>مستشفى كابيتل</h3>
+        <p>نحن ملتزمون بتقديم أفضل رعاية صحية لمجتمعنا.</p>
+      </div>
+      <div class="footer-section quick-links">
+        <h3>روابط سريعة</h3>
+        <ul>
+          <li><a href="departments.html">الأقسام</a></li>
+          <li><a href="doctors.html">الأطباء</a></li>
+          <li><a href="services.html">الخدمات</a></li>
+        </ul>
+      </div>
+      <div class="footer-section contact-info">
+        <h3>اتصل بنا</h3>
+        <p><i class="fas fa-map-marker-alt"></i> شارع السلام، الإسكندرية</p>
+        <p><i class="fas fa-phone"></i> 01069141251</p>
+        <p><i class="fas fa-envelope"></i> ahmed.samir.meeg@gmail.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>تم التصميم بواسطة أحمد سمير</p>
+    </div>
+  </footer>
+
+<script src="script.js"></script>
+  
+</body>
+</html>

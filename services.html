@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مستشفى كابيتل - الخدمات</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="hospital-page">
+  <nav class="hospital-nav">
+    <a href="index.html" class="nav-brand">
+      <img src="img/capital.png" alt="Capital Hospital Logo" class="hospital-logo">
+      <h1>مستشفى كابيتل</h1>
+    </a>
+<button class="hamburger">
+  <span class="bar"></span>
+  <span class="bar"></span>
+  <span class="bar"></span>
+</button>
+<ul class="nav-links">
+  <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+  <li><a href="departments.html"><i class="fas fa-building"></i> الأقسام</a></li>
+  <li><a href="doctors.html"><i class="fas fa-user-md"></i> الأطباء</a></li>
+  <li><a href="services.html"><i class="fas fa-hand-holding-medical"></i> الخدمات</a></li>
+  <li><a href="about.html"><i class="fas fa-info-circle"></i> عن المستشفى</a></li>
+  <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+  <!-- رابط تسجيل الدخول - يظهر فقط للمستخدمين غير المسجلين -->
+ <li><a href="login.html" class="login-icon"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a></li>
+  <!-- زر تسجيل الخروج - يظهر فقط للمستخدمين المسجلين -->
+  <li id="logout-li" style="display:none;"><button id="logoutBtn" class="nav-button"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button></li>
+</ul>
+  </nav>
+
+  <main class="hospital-main">
+    <h1 class="page-title">خدماتنا الطبية المتكاملة</h1>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <i class="fas fa-ambulance service-icon"></i>
+        <h3>خدمات الطوارئ 24/7</h3>
+        <p>فريق طبي متخصص ومجهز للتعامل مع جميع الحالات الطارئة على مدار الساعة.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-flask service-icon"></i>
+        <h3>المختبرات الطبية</h3>
+        <p>أحدث التقنيات لإجراء التحاليل المخبرية بدقة وسرعة عالية.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-x-ray service-icon"></i>
+        <h3>التصوير التشخيصي</h3>
+        <p>أشعة سينية، مقطعية، ورنين مغناطيسي لتشخيص دقيق.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-pills service-icon"></i>
+        <h3>الصيدلية</h3>
+        <p>صيدلية متكاملة توفر جميع الأدوية والمستلزمات الطبية.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-notes-medical service-icon"></i>
+        <h3>العيادات الخارجية</h3>
+        <p>مجموعة واسعة من العيادات المتخصصة لجميع التخصصات الطبية.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-bed service-icon"></i>
+        <h3>خدمات التنويم</h3>
+        <p>غرف مريحة ومجهزة بالكامل لضمان راحة المرضى خلال فترة الإقامة.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="hospital-footer">
+    <div class="footer-content">
+      <div class="footer-section about-us">
+        <h3>مستشفى كابيتل</h3>
+        <p>ملتزمون بتقديم أفضل رعاية صحية.</p>
+      </div>
+      <div class="footer-section quick-links">
+        <h3>روابط سريعة</h3>
+        <ul>
+          <li><a href="departments.html">الأقسام</a></li>
+          <li><a href="doctors.html">الأطباء</a></li>
+          <li><a href="services.html">الخدمات</a></li>
+        </ul>
+      </div>
+      <div class="footer-section contact-info">
+        <h3>اتصل بنا</h3>
+        <p><i class="fas fa-map-marker-alt"></i> شارع السلام، الإسكندرية</p>
+        <p><i class="fas fa-phone"></i> 01069141251</p>
+        <p><i class="fas fa-envelope"></i> ahmed.samir.meeg@gmail.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>تم التصميم بواسطة أحمد سمير</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

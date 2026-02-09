@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مستشفى كابيتل - الرئيسية</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="hospital-page">
+  <nav class="hospital-nav">
+    <a href="index.html" class="nav-brand">
+      <img src="img/capital.png" alt="Capital Hospital Logo" class="hospital-logo">
+      <h1>مستشفى كابيتل</h1>
+    </a>
+    <button class="hamburger">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active"><i class="fas fa-home"></i> الرئيسية</a></li>
+      <li><a href="departments.html"><i class="fas fa-building"></i> الأقسام</a></li>
+      <li><a href="doctors.html"><i class="fas fa-user-md"></i> الأطباء</a></li>
+      <li><a href="services.html"><i class="fas fa-hand-holding-medical"></i> الخدمات</a></li>
+      <li><a href="about.html"><i class="fas fa-info-circle"></i> عن المستشفى</a></li>
+      <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+      <!-- رابط تسجيل الدخول - يظهر فقط للمستخدمين غير المسجلين -->
+      <li><a href="login.html" class="login-icon"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a></li>
+      <!-- زر تسجيل الخروج - يظهر فقط للمستخدمين المسجلين -->
+      <li id="logout-li" style="display:none;"><button id="logoutBtn" class="nav-button"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button></li>
+    </ul>
+  </nav>
+
+  <header class="hero-section">
+    <div class="hero-content">
+      <h2>مرحباً بك في مستشفى كابيتل</h2>
+      <p>رعايتكم الصحية هي أولويتنا القصوى. نقدم خدمات طبية متكاملة بأعلى معايير الجودة.</p>
+      <div class="hero-buttons">
+        <a href="services.html" class="btn hero-btn">
+          <span>اكتشف خدماتنا</span>
+        </a>
+        <a href="departments.html" class="btn hero-btn secondary">استكشف الأقسام</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hospital-main">
+    <section class="overview-section">
+      <div class="overview-card">
+        <i class="fas fa-hospital-alt icon-large"></i>
+        <h3>أقسام متخصصة</h3>
+        <p>مجموعة واسعة من الأقسام الطبية لتلبية جميع احتياجاتكم الصحية.</p>
+        <a href="departments.html" class="btn-small">عرض الأقسام</a>
+      </div>
+      <div class="overview-card">
+        <i class="fas fa-user-md icon-large"></i>
+        <h3>فريق طبي متميز</h3>
+        <p>نخبة من الأطباء والاستشاريين ذوي الخبرة والكفاءة العالية.</p>
+        <a href="doctors.html" class="btn-small">تعرف على أطبائنا</a>
+      </div>
+      <div class="overview-card">
+        <i class="fas fa-calendar-check icon-large"></i>
+        <h3>حجز المواعيد</h3>
+        <p>سهولة في حجز المواعيد عبر الإنترنت لتوفير وقتكم وجهدكم.</p>
+        <a href="doctors.html" class="btn-small">احجز موعدك</a>
+      </div>
+    </section>
+
+    <section class="featured-departments">
+      <h2 class="section-title">أقسامنا المميزة</h2>
+      <div class="department-grid">
+        <div class="department-item">
+          <img src="img/heart.jpg" alt="Cardiology">
+          <div class="department-item-content">
+            <h3>القلب</h3>
+            <p>تشخيص وعلاج أمراض القلب والأوعية الدموية.</p>
+            <a href="departments.html#cardiology" class="btn-small">المزيد</a>
+          </div>
+        </div>
+        <div class="department-item">
+          <img src="img/bone.jpg" alt="Orthopedic">
+          <div class="department-item-content">
+            <h3>العظام</h3>
+            <p>جراحة العظام والمفاصل وعلاج الإصابات الرياضية.</p>
+            <a href="departments.html#orthopedic" class="btn-small">المزيد</a>
+          </div>
+        </div>
+        <div class="department-item">
+          <img src="img/baby.jpg" alt="Pediatrics">
+          <div class="department-item-content">
+            <h3>الأطفال</h3>
+            <p>رعاية صحية شاملة للأطفال من الولادة حتى المراهقة.</p>
+            <a href="departments.html#pediatrics" class="btn-small">المزيد</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hospital-footer">
+    <div class="footer-content">
+      <div class="footer-section about-us">
+        <h3>مستشفى كابيتل</h3>
+        <p>نحن ملتزمون بتقديم أفضل رعاية صحية لمجتمعنا.</p>
+      </div>
+      <div class="footer-section quick-links">
+        <h3>روابط سريعة</h3>
+        <ul>
+          <li><a href="departments.html">الأقسام</a></li>
+          <li><a href="doctors.html">الأطباء</a></li>
+          <li><a href="services.html">الخدمات</a></li>
+        </ul>
+      </div>
+      <div class="footer-section contact-info">
+        <h3>اتصل بنا</h3>
+        <p><i class="fas fa-map-marker-alt"></i> شارع السلام، الإسكندرية</p>
+        <p><i class="fas fa-phone"></i> 01069141251</p>
+        <p><i class="fas fa-envelope"></i> ahmed.samir.meeg@gmail.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>تم التصميم بواسطة أحمد سمير</p>
+    </div>
+  </footer>
+  
+  <script src="script.js"></script>
+</body>
+</html>

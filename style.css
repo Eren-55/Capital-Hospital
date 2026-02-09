@@ -1,0 +1,1003 @@
+/* ==========================================================================
+   1. المتغيرات الأساسية (Variables)
+   ========================================================================== */
+:root {
+  --primary-color: #2c3e50;
+  --primary-dark: #1a252f;
+  --secondary-color: #3498db;
+  --accent-color: #e74c3c;
+  --success-color: #27ae60;
+  --text-color: #333;
+  --text-light: #7f8c8d;
+  --bg-color: #ecf0f1;
+  --card-bg: #ffffff;
+  --border-color: #bdc3c7;
+  --shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ==========================================================================
+   2. الأنماط العامة
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  direction: rtl;
+  line-height: 1.7;
+}
+
+body.hospital-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   3. أنماط صفحة تسجيل الدخول
+   ========================================================================== */
+body.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background-color: var(--bg-color);
+}
+
+.auth-container {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-box {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+/* إزالة زر تبديل الوضع من صفحة تسجيل الدخول */
+.auth-header {
+  display: none; /* إخفاء زر التبديل */
+}
+
+.auth-box .hospital-logo-auth img {
+  width: 60px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.auth-box .hospital-logo-auth h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--primary-color);
+}
+
+.auth-box .form-title {
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 30px;
+  position: relative;
+  display: inline-block;
+}
+
+.auth-box .form-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 3px;
+  background: var(--secondary-color);
+  border-radius: 2px;
+}
+
+.auth-box .form-group {
+  margin-bottom: 20px;
+  text-align: right;
+}
+
+.auth-box .form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.auth-box .form-input {
+  width: 100%;
+  padding: 14px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  font-size: 16px;
+  background-color: white;
+  color: var(--text-color);
+  font-family: 'Tajawal', sans-serif;
+  transition: all 0.3s;
+}
+
+.auth-box .form-input::placeholder {
+  color: var(--text-light);
+}
+
+.auth-box .form-input:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.auth-box .error-message {
+  color: var(--accent-color);
+  font-size: 13px;
+  margin-top: 5px;
+  min-height: 15px;
+}
+
+.auth-box .btn-primary {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: var(--secondary-color);
+  color: white;
+  transition: background-color 0.3s;
+}
+
+.auth-box .btn-primary:hover {
+  background-color: #2980b9;
+}
+
+.auth-box .toggle-form {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.auth-box .toggle-link {
+  color: var(--secondary-color);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   4. شريط التنقل (Navigation)
+   ========================================================================== */
+.hospital-nav {
+  background: var(--primary-dark);
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.hospital-logo {
+  height: 40px;
+  width: auto;
+}
+
+.nav-brand h1 {
+  color: white;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  transition: transform 0.3s ease-in-out;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background-color: var(--primary-color);
+}
+
+.nav-button {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  transition: background-color 0.3s;
+  white-space: nowrap;
+}
+
+.nav-button:hover {
+  background-color: #c0392b;
+}
+
+.nav-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* إزالة زر تبديل الوضع */
+.hospital-page .mode-toggle {
+  display: none;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 10px;
+}
+
+.hamburger .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: white;
+    transition: all 0.3s ease-in-out;
+}
+
+/* ==========================================================================
+   5. المحتوى الرئيسي والصفحات
+   ========================================================================== */
+.hospital-main {
+  flex: 1;
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.page-title,
+.section-title {
+  text-align: center;
+  margin-bottom: 3rem;
+  color: var(--primary-color);
+  font-size: 2.5rem;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.page-title::after,
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 50%;
+  transform: translateX(50%);
+  width: 80px;
+  height: 4px;
+  background: var(--secondary-color);
+  border-radius: 2px;
+}
+
+.hero-section {
+  background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.7)), url('img/hero-bg.jpg') center/cover;
+  color: white;
+  padding: 5rem 2rem;
+  text-align: center;
+  border-radius: 12px;
+  margin-bottom: 3rem;
+}
+
+.hero-content h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn.hero-btn {
+  background: var(--secondary-color);
+  color: white;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.btn.hero-btn:hover {
+  background-color: #2980b9;
+  transform: translateY(-3px);
+}
+
+.overview-section,
+.services-grid,
+.doctors-grid,
+.department-grid,
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.overview-card,
+.service-card,
+.doctor-card,
+.department-item,
+.value-card,
+.department-full-section {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-top: 4px solid var(--primary-color);
+}
+
+.overview-card:hover,
+.service-card:hover,
+.doctor-card:hover,
+.department-item:hover,
+.value-card:hover,
+.department-full-section:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.icon-large,
+.service-icon,
+.value-icon,
+.department-icon {
+  font-size: 3rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.doctor-card img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border: 4px solid var(--secondary-color);
+}
+
+.doctor-specialty {
+  color: var(--secondary-color);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.department-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+}
+
+.department-item-content {
+  padding: 1.5rem;
+}
+
+.department-full-section {
+  text-align: right;
+}
+
+.department-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.department-full-section h3 {
+  color: var(--primary-color);
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.department-full-section ul {
+  list-style: none;
+  padding-right: 1rem;
+}
+
+.department-full-section ul li {
+  margin-bottom: 0.5rem;
+}
+
+.department-full-section ul li i {
+  color: var(--success-color);
+  margin-left: 0.5rem;
+}
+
+/* ==========================================================================
+   6. قسم "اتصل بنا" (Contact Us)
+   ========================================================================== */
+.contact-info-section {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  align-items: flex-start;
+}
+
+.contact-details,
+.contact-map,
+.contact-form-section {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.contact-details h2,
+.contact-map h2,
+.contact-form-section h2 {
+  margin-bottom: 1.5rem;
+  color: var(--primary-color);
+  text-align: center;
+}
+
+.contact-details p {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.contact-icon {
+  color: var(--secondary-color);
+  font-size: 1.2rem;
+  width: 20px;
+  text-align: center;
+}
+
+.contact-map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  border-radius: 8px;
+  border: none;
+}
+
+.modern-contact-form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.input-group {
+  position: relative;
+}
+
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  padding: 12px 40px 12px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: white;
+  color: var(--text-color);
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.input-group label {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: var(--card-bg);
+  padding: 0 5px;
+  color: var(--text-light);
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.input-group i {
+  position: absolute;
+  top: 14px;
+  left: 15px;
+  color: var(--text-light);
+  transition: color 0.3s;
+}
+
+.input-group input:focus+label,
+.input-group input:not(:placeholder-shown)+label,
+.input-group textarea:focus+label,
+.input-group textarea:not(:placeholder-shown)+label {
+  top: -10px;
+  right: 10px;
+  font-size: 0.8rem;
+  color: var(--primary-color);
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.input-group input:focus~i,
+.input-group textarea:focus~i {
+  color: var(--primary-color);
+}
+
+.modern-contact-form .btn {
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.modern-contact-form .btn:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+#form-status {
+  text-align: center;
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: var(--primary-color);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.btn-small {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  width: auto;
+}
+
+/* ==========================================================================
+   7. الفوتر (Footer)
+   ========================================================================== */
+.hospital-footer {
+  background: var(--primary-dark);
+  color: white;
+  margin-top: auto;
+  padding-top: 3rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.footer-section h3 {
+  color: var(--secondary-color);
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--secondary-color);
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.footer-section p,
+.footer-section a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-section a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  background: #141d26;
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   8. الاستجابة للشاشات المختلفة (Media Queries)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .hospital-nav {
+        padding: 1rem;
+        position: relative;
+    }
+
+    .hamburger {
+        display: block;
+        z-index: 1001;
+    }
+
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .nav-links {
+        position: absolute;
+        left: 0;
+        top: 100%;
+        background-color: var(--primary-dark);
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem 0;
+        transform: translateY(-150%);
+        opacity: 0;
+        pointer-events: none;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-links a {
+        padding: 1rem;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .nav-links #logout-li {
+        display: block;
+    }
+
+    .nav-right-controls #logoutBtn {
+        display: none;
+    }
+
+    .contact-info-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+  .page-title,
+  .section-title {
+    font-size: 2rem;
+  }
+  .hero-content h2 {
+    font-size: 2.2rem;
+  }
+  .hospital-main {
+    padding: 2rem 1rem;
+  }
+  .nav-brand h1 {
+      font-size: 1.2rem;
+  }
+}
+
+/* ==========================================================================
+   9. أنماط النافذة المنبثقة (Modal)
+   ========================================================================== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  margin: 10% auto;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  width: 90%;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-hover);
+  position: relative;
+  animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 20px;
+}
+
+.modal-header h2 {
+  color: var(--primary-color);
+  margin: 0;
+}
+
+.close-modal-btn {
+  color: var(--text-light);
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close-modal-btn:hover,
+.close-modal-btn:focus {
+  color: var(--accent-color);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.modal-body form .form-group {
+    text-align: right;
+    margin-bottom: 1rem;
+}
+
+.modal-body form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.modal-body form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-family: 'Tajawal', sans-serif;
+  background-color: white;
+  color: var(--text-color);
+}
+
+.modal-body form .btn {
+    margin-top: 1rem;
+}
+
+/* ==========================================================================
+   10. تنسيقات أزرار خاصة
+   ========================================================================== */
+.btn.hero-btn span {
+    position: relative;
+    z-index: 1;
+}
+
+.btn.hero-btn.secondary {
+  background: transparent;
+  border: 2px solid white;
+}
+
+.btn.hero-btn.secondary:hover {
+  background: white;
+  color: var(--primary-color);
+}
+
+/* ==========================================================================
+   11. تنسيقات إضافية لنظام المصادقة والأزرار
+   ========================================================================== */
+.nav-links .login-icon {
+  background-color: var(--success-color) !important;
+  color: white !important;
+  text-decoration: none;
+  padding: 0.5rem 1rem !important;
+  border-radius: 5px !important;
+  transition: background-color 0.3s !important;
+  display: flex !important;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-links .login-icon:hover {
+  background-color: #219653 !important;
+  color: white !important;
+}
+
+#logout-li {
+  display: none;
+  list-style: none;
+}
+
+#logoutBtn {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  transition: background-color 0.3s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#logoutBtn:hover {
+  background-color: #c0392b;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+/* التأكد من أن الروابط في القائمة المنسدلة تعمل بشكل صحيح */
+@media (max-width: 1024px) {
+  .nav-links .login-icon {
+    justify-content: center;
+    width: 100%;
+  }
+  
+  #logout-li {
+    width: 100%;
+    text-align: center;
+  }
+  
+  #logoutBtn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .hero-buttons .btn {
+    width: 200px;
+  }
+}
+
+/* ==========================================================================
+   12. تنسيقات حقل كلمة المرور مع أيقونة العين
+   ========================================================================== */
+.password-group {
+    position: relative;
+}
+
+.password-input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-input {
+    padding-right: 45px !important;
+    width: 100% !important;
+}
+
+.password-toggle {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--text-light);
+    transition: color 0.3s;
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    z-index: 2;
+}
+
+.password-toggle:hover {
+    color: var(--primary-color);
+}
+
+.auth-box .password-input-container {
+    position: relative;
+}
+
+.auth-box .password-toggle {
+    left: 15px;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* تحسين المظهر على الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .password-input {
+        padding-right: 40px !important;
+    }
+    
+    .password-toggle {
+        left: 12px;
+        font-size: 1rem;
+    }
+}

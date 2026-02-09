@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مستشفى كابيتل - اتصل بنا</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="hospital-page">
+  <nav class="hospital-nav">
+    <a href="index.html" class="nav-brand">
+      <img src="img/capital.png" alt="Capital Hospital Logo" class="hospital-logo">
+      <h1>مستشفى كابيتل</h1>
+    </a>
+    <button class="hamburger">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+      <li><a href="departments.html"><i class="fas fa-building"></i> الأقسام</a></li>
+      <li><a href="doctors.html"><i class="fas fa-user-md"></i> الأطباء</a></li>
+      <li><a href="services.html"><i class="fas fa-hand-holding-medical"></i> الخدمات</a></li>
+      <li><a href="about.html"><i class="fas fa-info-circle"></i> عن المستشفى</a></li>
+      <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+      <!-- رابط تسجيل الدخول - يظهر فقط للمستخدمين غير المسجلين -->
+      <li><a href="login.html" class="login-icon"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a></li>
+      <!-- زر تسجيل الخروج - يظهر فقط للمستخدمين المسجلين -->
+      <li id="logout-li" style="display:none;"><button id="logoutBtn" class="nav-button"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button></li>
+    </ul>
+  </nav>
+
+  <main class="hospital-main">
+    <h1 class="page-title">اتصل بنا</h1>
+
+    <section class="contact-info-section">
+      <div class="contact-details">
+        <h2>معلومات الاتصال</h2>
+        <p><i class="fas fa-map-marker-alt contact-icon"></i> <strong>العنوان:</strong> شارع السلام، الراس السوداء، الإسكندرية</p>
+        <p><i class="fas fa-phone contact-icon"></i> <strong>الهاتف:</strong> 01069141251</p>
+        <p><i class="fas fa-fax contact-icon"></i> <strong>الفاكس:</strong> 01069141251</p>
+        <p><i class="fas fa-envelope contact-icon"></i> <strong>البريد الإلكتروني:</strong> ahmed.samir.meeg@gmail.com</p>
+        <p><i class="fas fa-clock contact-icon"></i> <strong>ساعات العمل:</strong> 24/7 للطوارئ، العيادات من 9ص - 9م</p>
+      </div>
+      <div class="contact-map">
+        <h2>موقعنا على الخريطة</h2>
+        <iframe src="https://maps.google.com/maps?q=31.2462323%2C30.0018091&z=17&hl=ar&output=embed" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <section class="contact-form-section">
+      <h2>أرسل لنا رسالة</h2>
+      <form id="mainContactForm" class="modern-contact-form">
+        <div class="input-group">
+          <input type="text" id="contactName" name="contactName" required placeholder=" ">
+          <label for="contactName">الاسم الكامل</label>
+          <i class="fas fa-user"></i>
+        </div>
+        <div class="input-group">
+          <input type="email" id="contactEmail" name="contactEmail" required placeholder=" ">
+          <label for="contactEmail">البريد الإلكتروني</label>
+          <i class="fas fa-envelope"></i>
+        </div>
+        <div class="input-group">
+          <input type="text" id="contactSubject" name="contactSubject" required placeholder=" ">
+          <label for="contactSubject">الموضوع</label>
+          <i class="fas fa-pen"></i>
+        </div>
+        <div class="input-group">
+          <textarea id="contactMessage" name="contactMessage" rows="5" required placeholder=" "></textarea>
+          <label for="contactMessage">رسالتك</label>
+          <i class="fas fa-comment-dots"></i>
+        </div>
+        <button type="submit" class="btn">إرسال الرسالة</button>
+      </form>
+      <p id="form-status"></p>
+    </section>
+  </main>
+
+  <footer class="hospital-footer">
+    <div class="footer-content">
+      <div class="footer-section about-us">
+        <h3>مستشفى كابيتل</h3>
+        <p>ملتزمون بتقديم أفضل رعاية صحية.</p>
+      </div>
+      <div class="footer-section quick-links">
+        <h3>روابط سريعة</h3>
+        <ul>
+          <li><a href="departments.html">الأقسام</a></li>
+          <li><a href="doctors.html">الأطباء</a></li>
+          <li><a href="services.html">الخدمات</a></li>
+        </ul>
+      </div>
+      <div class="footer-section contact-info">
+        <h3>اتصل بنا</h3>
+        <p><i class="fas fa-map-marker-alt"></i> شارع السلام، الإسكندرية</p>
+        <p><i class="fas fa-phone"></i> 01069141251</p>
+        <p><i class="fas fa-envelope"></i> ahmed.samir.meeg@gmail.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>تم التصميم بواسطة أحمد سمير</p>
+    </div>
+  </footer>
+
+ <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+ 
+<script src="script.js"></script>
+</body>
+</html>
